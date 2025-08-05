@@ -1,0 +1,15 @@
+
+plugins {
+    id 'java'
+}
+
+group = 'com.sun.phobos'
+version = '1.7.15'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'org.mozilla:rhino:1.7.15'
+}
