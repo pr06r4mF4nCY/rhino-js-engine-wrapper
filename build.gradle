@@ -1,9 +1,10 @@
 
 plugins {
     id 'java'
+    id 'maven-publish'
 }
 
-group = 'com.sun.phobos'
+group = 'ng'
 version = '1.7.15'
 
 repositories {
@@ -12,4 +13,25 @@ repositories {
 
 dependencies {
     implementation 'org.mozilla:rhino:1.7.15'
+}
+
+publishing {
+    publications {
+        maven(MavenPublication) {
+            groupId = 'nt'
+            artifactId = 'javascript-wrapper'
+            version = '1.7.15'
+
+            from components.java
+        }
+    }
+    repositories {
+        maven {
+            url = artifactoryUrl
+            credentials {
+                username = artifactoryUsername
+                password = artifactoryPassword
+            }
+        }
+    }
 }
